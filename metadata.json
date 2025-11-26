@@ -1,0 +1,5 @@
+{
+  "name": "iSteer AI Security Analyst",
+  "description": "A demo for the iSteer Global Connect event, showcasing an AI agent that prioritizes cybersecurity threats in hospitals, simulating integration with iSteer ITSM and validation by Winograd.",
+  "requestFramePermissions": []
+}

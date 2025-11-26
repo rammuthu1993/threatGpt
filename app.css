@@ -1,0 +1,587 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,100..1000&display=swap");
+
+.item-flex {
+    display: flex;
+    align-items: center;
+}
+.rounded-circle {
+    border-radius: 50%;
+    margin-right: 5px;
+    display: flex;
+    align-items: center;
+    padding: 7px;
+}
+.border-w {
+    border-width: 2px;
+}
+.switcher__icon {
+  pointer-events: none;
+}
+.pos-fixed {
+    position: fixed;
+    top: 90%;
+    right: 0;
+}
+.text-red{
+    color: rgb(255, 95, 95);
+}
+.btn-hide {
+    display: none !important;
+}
+.show-theme {
+    display: block;
+    margin-top: 50px !important;
+    transition: all 0.4s;
+}
+.rounded-inp{
+  border-radius: 40px;
+}
+.theme-btn {
+    padding: 10px;
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+    background-color: color-mix(in srgb, gray 12%, transparent);
+    backdrop-filter: blur(8px) saturate(var(200%));
+    -webkit-backdrop-filter: blur(8px) saturate(var(200%));
+    box-shadow: inset 0 0 0 1px
+      color-mix(
+        in srgb,
+        var(--c-light) calc(var(--glass-reflex-light) * 10%),
+        transparent
+      ),
+    inset 1.8px 3px 0px -2px color-mix(in srgb, var(--c-light)
+          calc(var(--glass-reflex-light) * 90%), transparent),
+    inset -2px -2px 0px -2px color-mix(in srgb, var(--c-light)
+          calc(var(--glass-reflex-light) * 80%), transparent),
+    inset -3px -8px 1px -6px color-mix(in srgb, var(--c-light)
+          calc(var(--glass-reflex-light) * 60%), transparent),
+    inset -0.3px -1px 4px 0px
+      color-mix(
+        in srgb,
+        var(--c-dark) calc(var(--glass-reflex-dark) * 12%),
+        transparent
+      ),
+    inset -1.5px 2.5px 0px -2px
+      color-mix(
+        in srgb,
+        var(--c-dark) calc(var(--glass-reflex-dark) * 20%),
+        transparent
+      ),
+    inset 0px 3px 4px -2px color-mix(in srgb, var(--c-dark)
+          calc(var(--glass-reflex-dark) * 20%), transparent),
+    inset 2px -6.5px 1px -4px
+      color-mix(
+        in srgb,
+        var(--c-dark) calc(var(--glass-reflex-dark) * 10%),
+        transparent
+      ),
+    0px 1px 5px 0px
+      color-mix(
+        in srgb,
+        var(--c-dark) calc(var(--glass-reflex-dark) * 10%),
+        transparent
+      ),
+    0px 6px 16px 0px
+      color-mix(
+        in srgb,
+        var(--c-dark) calc(var(--glass-reflex-dark) * 8%),
+        transparent
+      );
+    /* background-color: #0036cc; */
+}
+
+body {
+
+  --bg-shade: #e6e6ff;  
+  --custom-text: blue;
+  --content-bg: #ceceff;
+  --card-bg: #666dcc;
+  --input-bg: #a5bae7;
+  --dash-bg:  linear-gradient(to bottom, #0036cc 50%, #90aaff);
+  --text-secondary: rgb(131, 131, 131);
+  --tri-icon-bg: white;
+  --tri-icon-border: 1px solid rgb(255, 72, 72);
+  --input-p-bg: #666dcc;
+
+  --c-glass: blue;
+  --c-light: #fff;
+  --c-dark: #000;
+
+  --c-content: #224;
+  --c-action: #0052f5;
+
+  --c-bg: #e8e8e9;
+
+  --glass-reflex-dark: 1;
+  --glass-reflex-light: 1;
+
+  --saturation: 150%;
+
+  font-size: 20px;
+  font-family: "DM Sans", sans-serif;
+  font-optical-sizing: auto;
+  background: var(--c-bg);
+  color: var(--c-content);
+
+  transition: background 400ms cubic-bezier(1, 0, 0.4, 1),
+    color 400ms cubic-bezier(1, 0, 0.4, 1);
+}
+
+body:has(input[value="red"]:checked) {
+  --bg-shade: #ffe6e6;  
+  --custom-text: #ff0000;
+  --content-bg: #fdd7d7;
+  --card-bg: #ff5353;
+  --input-bg: #ff8080;
+  --dash-bg:  linear-gradient(to bottom, #cc0000 50%, #ff9090);
+  --text-secondary: rgb(131, 131, 131);
+  --tri-icon-bg: white;
+  --tri-icon-border: 1px solid rgb(255, 72, 72);
+  --input-p-bg: #ff5353;
+
+
+  --c-glass: red;
+  --c-light: #fff;
+  --c-dark: #000;
+
+  --c-content: #e1e1e1;
+  --c-action: #03d5ff;
+
+  --c-bg: #1b1b1d;
+
+  --glass-reflex-dark: 2;
+  --glass-reflex-light: 0.3;
+
+  --saturation: 150%;
+}
+
+body:has(input[value="green"]:checked) {
+  --bg-shade: #dafff0;  
+  --custom-text: #2eb82e;
+  --content-bg: #a2e9b9;
+  --card-bg: #2f9c2f;
+  --input-bg: #5cd65c;
+  --dash-bg: linear-gradient(to bottom, green 60%, #80ff80);
+  --text-secondary: rgb(131, 131, 131);
+  --tri-icon-bg: white;
+  --tri-icon-border: 1px solid rgb(255, 72, 72);
+  --input-p-bg: #2f9c2f;
+
+  --c-light: #99deff;
+  --c-dark: #20001b;
+  --c-glass: green;
+
+  --c-content: #d5dbe2;
+  --c-action: green;
+
+  --c-bg: #152433;
+
+  --glass-reflex-dark: 2;
+  --glass-reflex-light: 0.7;
+
+  --saturation: 200%;
+}
+
+body:has(input[value="orange"]:checked) {
+  --bg-shade: #fff4e6;  
+  --custom-text: rgb(255, 153, 0);
+  --content-bg: #ffeece;
+  --card-bg: #ff751a;
+  --input-bg: #ff944d;
+  --dash-bg:  linear-gradient(to bottom, #ff6600 50%, #ffd890);
+  --text-secondary: rgb(131, 131, 131);
+  --tri-icon-bg: white;
+  --tri-icon-border: 1px solid rgb(255, 176, 72);
+  --input-p-bg: #ff751a;
+
+  --c-light: #99deff;
+  --c-dark: #20001b;
+  --c-glass: orange;
+
+  --c-content: #d5dbe2;
+  --c-action: #ff48a9;
+
+  --c-bg: #152433;
+
+  --glass-reflex-dark: 2;
+  --glass-reflex-light: 0.7;
+
+  --saturation: 200%;
+}
+
+body:has(input[value="gray"]:checked) {
+  --bg-shade: #e1eaea;  
+  --custom-text: #78a1a1;
+  --content-bg: #d2e0e0;
+  --card-bg: #669999;
+  --input-bg: #b4cbcb;
+  --dash-bg:  linear-gradient(to bottom, #496969 50%, #b4cbcb);
+  --text-secondary: rgb(131, 131, 131);
+  --tri-icon-bg: white gray;
+  --tri-icon-border: 1px solid rgb(255, 176, 72);
+  --input-p-bg: #669999;
+
+  --c-light: #99deff;
+  --c-dark: #20001b;
+  --c-glass: gray;
+
+  --c-content: #d5dbe2;
+  --c-action: gray;
+
+  --c-bg: #152433;
+
+  --glass-reflex-dark: 2;
+  --glass-reflex-light: 0.7;
+
+  --saturation: 200%;
+}
+
+body:has(input[value="skyblue"]:checked) {
+  --bg-shade: rgb(182, 225, 253);  
+  --custom-text: #3993dd;
+  --content-bg: #67b0f8;
+  --card-bg: #45a1fd;
+  --input-bg: #7cbcfc;
+  --dash-bg:  linear-gradient(to bottom, #0073e6 50%, #a4d2ff);
+  --text-secondary: white;
+  --tri-icon-bg: white gray;
+  --tri-icon-border: 1px solid rgb(255, 176, 72);
+  --input-p-bg: #3399ff;
+
+  --c-light: #99deff;
+  --c-dark: #20001b;
+  --c-glass: gray;
+
+  --c-content: #d5dbe2;
+  --c-action: gray;
+
+  --c-bg: #152433;
+
+  --glass-reflex-dark: 2;
+  --glass-reflex-light: 0.7;
+
+  --saturation: 200%;
+}
+
+
+
+.bg-shade {
+    background-color: var(--bg-shade);
+}
+.custom-text {
+    color: var(--custom-text);
+}
+.content-bg {
+    background-color: var(--content-bg);
+}
+.card-bg {
+    background-color: var(--card-bg);
+}
+.input-bg {
+    background-color: var(--input-bg);
+}
+.dash-bg{
+    background-image: var(--dash-bg);
+}
+.text-secondary {
+    color: var(--text-secondary);
+}
+.tri-icon {
+    background-color: var(--tri-icon-bg);
+    border: var(--tri-icon-border);
+}
+.input-p-bg {
+  background-color: var(--input-p-bg);
+}
+
+
+
+
+
+.switcher:has(input[data-option="1"]:checked)::after {
+  translate: 0 0;
+  animation: scaleToggle 440ms ease;
+}
+
+.switcher:has(input[data-option="2"]:checked)::after {
+  translate: 76px 0;
+  animation: scaleToggle2 440ms ease;
+}
+
+.switcher:has(input[data-option="3"]:checked)::after {
+  translate: 152px 0;
+  animation: scaleToggle3 440ms ease;
+}
+
+.switcher:has(input[data-option="4"]:checked)::after {
+  translate: 228px 0;
+  animation: scaleToggle4 440ms ease;
+}
+
+.switcher:has(input[data-option="5"]:checked)::after {
+  translate: 304px 0;
+  animation: scaleToggle5 440ms ease;
+}
+.switcher:has(input[data-option="6"]:checked)::after {
+  translate: 380px 0;
+  animation: scaleToggle5 440ms ease;
+}
+
+
+.switcher {
+  position: fixed;
+  z-index: 1;
+  top: 40px;
+  left: 50%;
+  translate: -50%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  /* max-width: 344px; */
+  height: 70px;
+  box-sizing: border-box;
+  padding: 8px 12px 10px;
+  margin: 0 auto;
+  border: none;
+  border-radius: 99em;
+  font-size: var(--fz);
+  background-color: color-mix(in srgb, var(--c-glass) 12%, transparent);
+  backdrop-filter: blur(8px) url(#switcher) saturate(var(--saturation));
+  -webkit-backdrop-filter: blur(8px) saturate(var(--saturation));
+  box-shadow: inset 0 0 0 1px
+      color-mix(
+        in srgb,
+        var(--c-light) calc(var(--glass-reflex-light) * 10%),
+        transparent
+      ),
+    inset 1.8px 3px 0px -2px color-mix(in srgb, var(--c-light)
+          calc(var(--glass-reflex-light) * 90%), transparent),
+    inset -2px -2px 0px -2px color-mix(in srgb, var(--c-light)
+          calc(var(--glass-reflex-light) * 80%), transparent),
+    inset -3px -8px 1px -6px color-mix(in srgb, var(--c-light)
+          calc(var(--glass-reflex-light) * 60%), transparent),
+    inset -0.3px -1px 4px 0px
+      color-mix(
+        in srgb,
+        var(--c-dark) calc(var(--glass-reflex-dark) * 12%),
+        transparent
+      ),
+    inset -1.5px 2.5px 0px -2px
+      color-mix(
+        in srgb,
+        var(--c-dark) calc(var(--glass-reflex-dark) * 20%),
+        transparent
+      ),
+    inset 0px 3px 4px -2px color-mix(in srgb, var(--c-dark)
+          calc(var(--glass-reflex-dark) * 20%), transparent),
+    inset 2px -6.5px 1px -4px
+      color-mix(
+        in srgb,
+        var(--c-dark) calc(var(--glass-reflex-dark) * 10%),
+        transparent
+      ),
+    0px 1px 5px 0px
+      color-mix(
+        in srgb,
+        var(--c-dark) calc(var(--glass-reflex-dark) * 10%),
+        transparent
+      ),
+    0px 6px 16px 0px
+      color-mix(
+        in srgb,
+        var(--c-dark) calc(var(--glass-reflex-dark) * 8%),
+        transparent
+      );
+  transition: background-color 400ms cubic-bezier(1, 0, 0.4, 1),
+    box-shadow 400ms cubic-bezier(1, 0, 0.4, 1);
+}
+
+.switcher__legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  border: 0;
+  padding: 0;
+  white-space: nowrap;
+  clip-path: inset(100%);
+  clip: rect(0 0 0 0);
+  overflow: hidden;
+}
+
+.switcher__input {
+  clip: rect(0 0 0 0);
+  clip-path: inset(100%);
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+}
+
+.switcher__icon {
+  display: block;
+  width: 100%;
+  transition: scale 200ms cubic-bezier(0.5, 0, 0, 1);
+}
+
+.switcher__filter {
+  position: absolute;
+  width: 0;
+  height: 0;
+  z-index: -1;
+}
+
+.switcher__option {
+  --c: var(--c-content);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 16px;
+  width: 68px;
+  height: 100%;
+  box-sizing: border-box;
+  border-radius: 99em;
+  opacity: 1;
+  transition: all 160ms;
+}
+
+.switcher__option:hover {
+  --c: var(--c-action);
+  cursor: pointer;
+}
+
+.switcher__option:hover .switcher__icon {
+  scale: 1.2;
+}
+
+.switcher__option:has(input:checked) {
+  --c: var(--c-content);
+  cursor: auto;
+}
+
+.switcher__option:has(input:checked) .switcher__icon {
+  scale: 1;
+}
+
+.switcher::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  display: block;
+  width: 84px;
+  height: calc(100% - 10px);
+  border-radius: 99em;
+  background-color: color-mix(in srgb, var(--c-glass) 36%, transparent);
+  z-index: -1;
+  box-shadow: inset 0 0 0 1px
+      color-mix(
+        in srgb,
+        var(--c-light) calc(var(--glass-reflex-light) * 10%),
+        transparent
+      ),
+    inset 2px 1px 0px -1px color-mix(in srgb, var(--c-light)
+          calc(var(--glass-reflex-light) * 90%), transparent),
+    inset -1.5px -1px 0px -1px color-mix(in srgb, var(--c-light)
+          calc(var(--glass-reflex-light) * 80%), transparent),
+    inset -2px -6px 1px -5px color-mix(in srgb, var(--c-light)
+          calc(var(--glass-reflex-light) * 60%), transparent),
+    inset -1px 2px 3px -1px
+      color-mix(
+        in srgb,
+        var(--c-dark) calc(var(--glass-reflex-dark) * 20%),
+        transparent
+      ),
+    inset 0px -4px 1px -2px
+      color-mix(
+        in srgb,
+        var(--c-dark) calc(var(--glass-reflex-dark) * 10%),
+        transparent
+      ),
+    0px 3px 6px 0px
+      color-mix(
+        in srgb,
+        var(--c-dark) calc(var(--glass-reflex-dark) * 8%),
+        transparent
+      );
+}
+
+.switcher[data-previous="1"]:has(input[data-option="2"]:checked)::after {
+  transform-origin: left;
+}
+
+.switcher[data-previous="2"]:has(input[data-option="3"]:checked)::after{
+  transform-origin: right;
+}
+
+.switcher[data-previous="3"]:has(input[data-option="4"]:checked)::after{
+  transform-origin: right;
+}
+.switcher[data-previous="4"]:has(input[data-option="5"]:checked)::after{
+  transform-origin: right;
+}
+.switcher[data-previous="5"]:has(input[data-option="6"]:checked)::after{
+  transform-origin: right;
+}
+
+@keyframes scaleToggle {
+  0% {
+    scale: 1 1;
+  }
+  50% {
+    scale: 1.1 1;
+  }
+  100% {
+    scale: 1 1;
+  }
+}
+
+@keyframes scaleToggle2 {
+  0% {
+    scale: 1 1;
+  }
+  50% {
+    scale: 1.2 1;
+  }
+  100% {
+    scale: 1 1;
+  }
+}
+
+@keyframes scaleToggle3 {
+  0% {
+    scale: 1 1;
+  }
+  50% {
+    scale: 1.1 1;
+  }
+  100% {
+    scale: 1 1;
+  }
+}
+
+@keyframes scaleToggle4 {
+  0% {
+    scale: 1 1;
+  }
+  50% {
+    scale: 1.2 1;
+  }
+  100% {
+    scale: 1 1;
+  }
+}
+
+@keyframes scaleToggle5 {
+  0% {
+    scale: 1 1;
+  }
+  50% {
+    scale: 1.2 1;
+  }
+  100% {
+    scale: 1 1;
+  }
+}
